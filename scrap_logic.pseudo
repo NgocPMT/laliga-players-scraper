@@ -1,0 +1,37 @@
+SCRAPING Players table (Name, Gender, Team, Shirt Number, Country, Position, Height, Weight, Date/Place of Birth, Photos)
+Weekly
+start at TEAM_ENDPOINT
+extract team slugs from the teams field
+for each team slug:
+    fetch PLAYERS_ENDPOINT based on team slug
+    extract players data from the squads field
+    normalize players data into canonical shape
+    add timestamp to handle mid-season transferring
+    store to PostgreSQL players table using UPSERT based on person.id
+
+SCRAPING Stats table 
+every 4h in match day
+
+check last processed matches
+if match_id is already processed -> skip
+else continue
+
+if current time is not 2-3h after the finished time -> skip
+else continue
+
+for each team that have played the last successful match:
+    refresh PLAYERS_ENDPOINT, upsert any unknown players
+    scrap players for that team again
+
+    extract players
+for each extraced player:
+    extract the player slug
+    fetch DATA_ENDPOINT (return season stats)
+    normalize stat data into canonical shape (only high-value data)
+    store normalized data to PostgreSQL stats table using UPSERT based on (person.id, season)
+    store full data into a dedicated column inside the stats table
+
+mark match_id as done in processed_matches (with crawled_at = now)
+
+    
+
