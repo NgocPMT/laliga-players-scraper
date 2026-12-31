@@ -1,4 +1,4 @@
-.PHONY: lint lint-fix format format-check typecheck check
+.PHONY: lint lint-fix format format-check typecheck check dev
 
 lint:
 	uv run ruff check .
@@ -16,3 +16,6 @@ typecheck:
 	uv run ty check .
 
 check: lint format-check typecheck
+
+dev:
+	uv run fastapi dev
