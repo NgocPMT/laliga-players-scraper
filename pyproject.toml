@@ -11,3 +11,18 @@ dependencies = [
     "pydantic-settings>=2.16.4",
     "sqlalchemy[asyncio]>=2.1.10",
 ]
+
+[dependency-groups]
+dev = [
+    "ruff>=0.17.8",
+    "ty>=1.5.0",
+]
+
+[tool.ruff]
+line-length = 88
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B"]
+
+[tool.ty.environment]
+python-version = "3.15"
