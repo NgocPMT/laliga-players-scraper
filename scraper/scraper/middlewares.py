@@ -48,7 +48,7 @@ class ScraperSpiderMiddleware:
 
     def spider_opened(self, spider):
         spider.logger.info(f"Spider opened: {spider.name}")
-    
+
 
 class ScraperDownloaderMiddleware:
     # Not all methods need to be defined. If a method is not defined,
