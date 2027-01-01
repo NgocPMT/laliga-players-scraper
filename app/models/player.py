@@ -41,10 +41,10 @@ class Player(Base):
         String(10)
     )  # ISO 3166-1 alpha-2 ("ES") or ISO 3166-2 ("GB-ENG")
     slug: Mapped[str] = mapped_column(String(130))
-    photos: Mapped[list[str]] = mapped_column(JSONB, default=list)
+    photos: Mapped[list[dict[str, str]]] = mapped_column(JSONB, default=list)
     team: Mapped[str] = mapped_column(String(120))
     team_slug: Mapped[str] = mapped_column(String(80), index=True)
-    shirt_number: Mapped[int] = mapped_column(Integer)
+    shirt_number: Mapped[int | None] = mapped_column(Integer)
     position: Mapped[Position] = mapped_column(
         Enum(
             Position,

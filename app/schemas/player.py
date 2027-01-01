@@ -15,8 +15,8 @@ class PlayerItem(BaseModel):
     weight: int | None = None
     country: str = Field(max_length=10)
     slug: str = Field(max_length=130)
-    photos: list[str] = Field(default_factory=list)
+    photos: list[dict[str, str]] = Field(default_factory=list)
     team: str = Field(max_length=130)
     team_slug: str = Field(max_length=80)
-    shirt_number: int = Field(ge=1, le=99)
+    shirt_number: int | None = Field(default=None, ge=1, le=99)
     position: Position
